@@ -288,10 +288,15 @@ const 설정 = {
     if (!시험모드 && !스팸) {
       $("go").disabled = true; $("go").textContent = "보내는 중…";
       try {
-        await fetch(설정.접수주소, { method: "POST", mode: "no-cors",
+        // 20초 안에 끝나지 않으면 멈추고 다시 누르도록 안내
+        const 중단 = new AbortController();
+        const 타이머 = setTimeout(() => 중단.abort(), 20000);
+        await fetch(설정.접수주소, { method: "POST", mode: "no-cors", signal: 중단.signal,
           headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(보낼것) });
+        clearTimeout(타이머);
       } catch (err) {
-        $("error").textContent = "전송에 실패했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.";
+        $("error").textContent = "전송에 실패했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요."
+          + (설정.전화번호 ? " 계속 안 되면 " + 설정.전화번호 + " 로 전화 주세요." : "");
         $("go").disabled = false; $("go").textContent = "예상 금액 보기";
         return;
       }
