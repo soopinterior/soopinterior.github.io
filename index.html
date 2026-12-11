@@ -305,6 +305,7 @@
   .lb .foot .btn { padding: 13px 24px; font-size: 15px; }
 
   html, body { overflow-x: clip; }   /* 움직이는 요소가 화면을 옆으로 밀지 않게 */
+  #estbox { scroll-margin-top: 84px; }   /* 위 고정 띠에 가리지 않게 */
   /* 전화번호 없이 보는 간단 결과 */
   .simple { margin-top: 22px; padding: 26px 20px; background: var(--cream); border-top: 3px solid var(--gold); text-align: center; outline: none; }
   .simple .lbl { font-size: 12px; letter-spacing: .2em; color: var(--sub); font-weight: 700; }
@@ -393,7 +394,7 @@
       <a href="#process">진행 순서</a>
       <a href="#faq">자주 묻는 질문</a>
     </nav>
-    <a class="btn" href="#estimate">예상 견적 보기</a>
+    <a class="btn" href="#estbox">예상 견적 보기</a>
   </div>
 </div>
 
@@ -414,7 +415,7 @@
           <li>공사 경력 20년</li><li>프랜차이즈 다수 시공</li><li>거품 없는 직영 공사</li>
         </ul>
         <div class="acts">
-          <a class="btn" href="#estimate">예상 견적 보기 <span class="ar">→</span></a>
+          <a class="btn" href="#estbox">예상 견적 보기 <span class="ar">→</span></a>
           <a class="btn ghost" href="#works">시공 사례 보기</a>
         </div>
       </div>
@@ -476,7 +477,7 @@
   <section class="hook">
     <div class="wrap rv">
       <div><p class="h">프랜차이즈 다수 시공.<br>브랜드 매장을 여러 곳 맡아 왔습니다.</p><p class="s">스시이안앤, BBQ, 청담동순도리 등 아래 시공 사례에서 확인하실 수 있습니다.</p></div>
-      <a class="btn dark" href="#estimate">우리 매장 견적 보기 <span class="ar">→</span></a>
+      <a class="btn dark" href="#estbox">우리 매장 견적 보기 <span class="ar">→</span></a>
     </div>
   </section>
 
@@ -508,7 +509,7 @@
   <section class="hook dk">
     <div class="wrap rv">
       <div><p class="h"><em>거품 없는</em> 직영 공사.<br>공사 경력 20년이 직접 시공합니다.</p><p class="s">현장을 먼저 보고, 필요한 공정만 견적에 담습니다.</p></div>
-      <a class="btn" href="#estimate">예상 견적 보기 <span class="ar">→</span></a>
+      <a class="btn" href="#estbox">예상 견적 보기 <span class="ar">→</span></a>
     </div>
   </section>
 
@@ -544,7 +545,7 @@
         </ul>
         <div class="telbig telrow" hidden>전화로 바로 상담<a class="tel" href="#"></a></div>
       </div>
-      <div class="box">
+      <div class="box" id="estbox">
         <div class="test" id="testNote" hidden>시험 모드입니다. 지금은 문의가 저장되지 않습니다.</div>
 
         <form class="card" id="form" novalidate>
@@ -672,7 +673,7 @@
       <h2>공사비, 먼저 확인하고<br>시작하세요</h2>
       <p>공사 경력 20년 · 프랜차이즈 다수 시공 · 거품 없는 직영 공사</p>
       <div class="acts">
-        <a class="btn" href="#estimate">예상 견적 보기 <span class="ar">→</span></a>
+        <a class="btn" href="#estbox">예상 견적 보기 <span class="ar">→</span></a>
         <a class="btn ghost tel" href="#" hidden></a>
       </div>
     </div>
@@ -696,7 +697,7 @@
 
 <div class="dock">
   <a class="btn ghost tel" href="#" hidden>전화 상담</a>
-  <a class="btn" href="#estimate">예상 견적 보기</a>
+  <a class="btn" href="#estbox">예상 견적 보기</a>
 </div>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="시공 사례 크게 보기" hidden>
@@ -712,7 +713,7 @@
   <div class="foot">
     <div class="cnt" id="lbCnt"></div>
     <p class="desc" id="lbDesc"></p>
-    <a class="btn" href="#estimate" id="lbGo">이런 공간, 예상 견적 보기 <span class="ar">→</span></a>
+    <a class="btn" href="#estbox" id="lbGo">이런 공간, 예상 견적 보기 <span class="ar">→</span></a>
   </div>
 </div>
 
@@ -1111,11 +1112,11 @@ const 첫화면 = ["montana", "realpub", "suragan", "sushi"];   // 첫 화면에
       $("rCall").textContent = "바로 전화 상담 " + 설정.전화번호;
     }
     $("form").hidden = true; $("result").hidden = false;
-    $("result").focus(); $("estimate").scrollIntoView({ behavior: "smooth" });
+    $("result").focus(); $("estbox").scrollIntoView({ behavior: "smooth" });
   });
 
   $("again").addEventListener("click", () => {
-    $("result").hidden = true; $("form").hidden = false; $("estimate").scrollIntoView();
+    $("result").hidden = true; $("form").hidden = false; $("estbox").scrollIntoView();
   });
 })();
 </script>
