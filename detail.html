@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공정별 예상 견적서 | 숲인테리어</title>
+<meta name="description" content="종목과 평수, 마감을 고르면 공정별 예상 견적서를 바로 확인할 수 있습니다.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script src="config.js"></script>
+<style>
+  :root { --green: #1f4d3a; --gold: #c8a56a; --cream: #f4f0e8; --dark: #0e1110; --ink: #17191a; --sub: #6b6f6c; --line: #e2ddd2; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font-family: "Pretendard Variable", Pretendard, -apple-system, "Malgun Gothic", sans-serif; font-size: 16px; line-height: 1.6; letter-spacing: -.01em; padding-bottom: 90px; }
+  a { color: inherit; }
+  .top { position: sticky; top: 0; z-index: 10; background: var(--dark); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; }
+  .top a.brand { font-weight: 800; font-size: 19px; letter-spacing: -.04em; text-decoration: none; }
+  .top a.back { font-size: 14px; color: rgba(255,255,255,.75); text-decoration: none; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+  .head { padding: 36px 0 20px; }
+  .eyebrow { margin: 0 0 10px; font-size: 12px; font-weight: 700; letter-spacing: .22em; color: var(--gold); text-transform: uppercase; }
+  h1 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -.05em; line-height: 1.25; }
+  .head p { margin: 10px 0 0; color: var(--sub); font-size: 15px; }
+
+  .panel { background: #fff; padding: 22px 18px; margin-bottom: 16px; }
+  .panel h2 { margin: 0 0 16px; font-size: 18px; font-weight: 800; letter-spacing: -.04em; }
+  .f { margin-bottom: 18px; } .f:last-child { margin-bottom: 0; }
+  .f > label, .f > .lab { display: block; font-size: 13px; font-weight: 700; color: var(--sub); margin-bottom: 8px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  select, input[type=text], input[type=tel], input[type=number] { width: 100%; font: inherit; padding: 13px 12px; border: 1px solid #cfc9bc; border-radius: 2px; background: #fff; color: var(--ink); }
+  select:focus, input:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips label { cursor: pointer; }
+  .chips input { position: absolute; opacity: 0; pointer-events: none; }
+  .chips span { display: block; padding: 10px 14px; border: 1px solid #cfc9bc; font-size: 15px; background: #fff; }
+  .chips input:checked + span { background: var(--green); border-color: var(--green); color: #fff; font-weight: 700; }
+  .chips input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  /* 견적서 종이 */
+  .sheet { background: #fff; padding: 26px 18px 22px; margin-bottom: 16px; border-top: 4px solid var(--green); }
+  .sheet .ttl { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  .sheet .ttl b { font-size: 24px; font-weight: 800; letter-spacing: .3em; }
+  .sheet .ttl span { font-size: 13px; color: var(--sub); text-align: right; }
+  .meta { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 16px 0; font-size: 15px; }
+  .meta dt { color: var(--sub); } .meta dd { margin: 0; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; }
+  th { font-size: 12px; font-weight: 700; color: var(--sub); text-align: left; padding: 9px 4px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); background: #faf8f3; }
+  th:last-child, td:last-child { text-align: right; white-space: nowrap; }
+  td { padding: 13px 4px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 15px; }
+  td b { font-weight: 700; display: block; }
+  td small { display: block; color: var(--sub); font-size: 13px; line-height: 1.45; margin-top: 2px; }
+  td.amt { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .sum { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; border-top: 2px solid var(--ink); margin-top: -1px; padding-top: 16px; font-weight: 800; }
+  .sum small { font-weight: 400; color: var(--sub); font-size: 13px; }
+  .sum b { font-size: 21px; color: var(--green); letter-spacing: -.03em; margin-left: auto; }
+  .warn { margin: 16px 0 0; padding: 14px; background: #fbf3e2; border-left: 3px solid var(--gold); font-size: 14px; line-height: 1.6; }
+  .warn b { display: block; margin-bottom: 2px; }
+  .notes { margin: 16px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--sub); }
+  .notes li { padding-left: 12px; position: relative; margin-bottom: 4px; }
+  .notes li::before { content: "·"; position: absolute; left: 0; }
+  .print { margin-top: 18px; background: none; border: 1px solid #cfc9bc; font: inherit; font-size: 14px; padding: 10px 16px; cursor: pointer; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 16px 20px; background: var(--gold); color: #17130b; font: inherit; font-weight: 800; border: 0; border-radius: 2px; text-decoration: none; cursor: pointer; }
+  .btn.dark { background: var(--dark); color: #fff; }
+  .btn:disabled { opacity: .6; }
+  .agree { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; margin: 6px 0 8px; cursor: pointer; }
+  .agree input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--green); flex: none; }
+  .agreebox { font-size: 12px; color: var(--sub); line-height: 1.55; margin-bottom: 14px; }
+  .hp { position: absolute; left: -9999px; }
+  .error { color: #b3261e; font-size: 14px; min-height: 0; margin-bottom: 10px; }
+  .done { text-align: center; padding: 10px 0; }
+  .done b { display: block; font-size: 20px; font-weight: 800; letter-spacing: -.04em; margin-bottom: 8px; }
+  .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--dark); }
+  .dock .btn { padding: 14px 10px; font-size: 15px; }
+  .dock .btn.line { background: none; color: #fff; border: 1px solid rgba(255,255,255,.5); }
+  .test { background: #fbf3e2; padding: 10px 14px; font-size: 14px; margin-bottom: 12px; }
+
+  @media (min-width: 720px) {
+    h1 { font-size: 40px; } .head { padding: 56px 0 28px; }
+    .panel { padding: 30px 34px; } .sheet { padding: 40px 40px 32px; }
+    td { font-size: 16px; padding: 15px 6px; } th { padding: 10px 6px; }
+    .sum b { font-size: 26px; }
+    .dock { display: none; } body { padding-bottom: 60px; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .top, .dock, .panel, .head, .print { display: none !important; }
+    .sheet { border: 0; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="./" id="brand">숲인테리어</a>
+  <a class="back" href="./#estimate">← 처음으로</a>
+</header>
+
+<main class="wrap">
+  <div class="head">
+    <p class="eyebrow">Detail Estimate</p>
+    <h1>공정별 예상 견적서</h1>
+    <p>종목과 평수, 마감을 고르면 아래 견적서가 바로 바뀝니다. 전화번호는 적지 않아도 됩니다.</p>
+  </div>
+
+  <section class="panel" aria-label="조건 고르기">
+    <h2>조건 고르기</h2>
+    <div class="f two">
+      <div><label for="kind">종목</label><select id="kind"></select></div>
+      <div><label for="size">평수</label><input type="number" id="size" inputmode="decimal" enterkeyhint="done" data-go="" min="1" max="2000" step="0.1" placeholder="예: 20"></div>
+    </div>
+    <div id="opts"></div>
+  </section>
+
+  <section class="sheet" id="sheet" aria-live="polite">
+    <div class="ttl"><b>견적서</b><span id="sDate"></span></div>
+    <dl class="meta">
+      <dt>현장</dt><dd id="sWho"></dd>
+      <dt>시공</dt><dd id="sBy"></dd>
+    </dl>
+    <table>
+      <thead><tr><th>공정</th><th>예상 금액</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="sum"><span>합계 <small>(부가세 별도)</small></span><b id="total"></b></div>
+    <div class="warn"><b>예상 금액입니다. 현장 확인 후 확정됩니다.</b>입력하신 조건으로 계산한 대략의 범위이며, 실측과 자재, 설비 상태에 따라 실제 견적은 달라질 수 있습니다.</div>
+    <ul class="notes">
+      <li>포함: <span id="nIn"></span></li>
+      <li>별도: <span id="nOut"></span></li>
+    </ul>
+    <button class="print" type="button" onclick="window.print()">견적서 인쇄·저장</button>
+  </section>
+
+  <section class="panel" id="ask">
+    <h2>이 견적서로 상담 받기</h2>
+    <div class="test" id="testNote" hidden>시험 모드입니다. 지금은 문의가 저장되지 않습니다.</div>
+    <form id="form" novalidate>
+      <div class="f two">
+        <div><label for="name">성함</label><input type="text" id="name" enterkeyhint="next" data-go="phone" autocomplete="name" maxlength="20"></div>
+        <div><label for="phone">전화번호</label><input type="tel" id="phone" enterkeyhint="next" data-go="area" placeholder="010-0000-0000" autocomplete="tel" maxlength="13"></div>
+      </div>
+      <div class="f"><label for="area">지역</label><input type="text" id="area" enterkeyhint="done" data-go="" placeholder="예: 인천 부평구 부평동" autocomplete="address-level2"></div>
+      <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="agree"><input type="checkbox" id="agree"><span><b>개인정보 수집·이용에 동의합니다.</b></span></label>
+      <div class="agreebox" id="agreeText"></div>
+      <div class="error" id="error" role="alert"></div>
+      <button class="btn" type="submit" id="go">상담 신청하기</button>
+      <a class="btn dark tel" href="#" style="margin-top:10px" hidden>전화로 편하게 상담</a>
+    </form>
+    <div class="done" id="done" hidden tabindex="-1">
+      <b id="doneTitle"></b>
+      <span>남겨 주신 번호로 곧 연락드려 정확한 견적을 안내해 드리겠습니다.</span>
+      <a class="btn dark tel" href="#" style="margin-top:18px" hidden>바로 전화 상담</a>
+    </div>
+  </section>
+</main>
+
+<div class="dock">
+  <a class="btn line tel" href="#" hidden>전화 상담</a>
+  <a class="btn" href="#ask">이 견적서로 상담 받기</a>
+</div>
+
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const 시험모드 = !설정.접수주소;
+  const 십 = v => Math.round(v / 10) * 10;
+
+  // 기본 글자
+  $("brand").textContent = 설정.상호;
+  $("sBy").textContent = 설정.상호;
+  $("nIn").textContent = 설정.포함안내;
+  $("nOut").textContent = 설정.별도안내;
+  $("testNote").hidden = !시험모드;
+  $("agreeText").textContent = "수집 항목: 성함, 전화번호, 점포 정보(종목·평수·지역·고르신 마감) / 이용 목적: 인테리어 견적 상담 / 보관 기간: "
+    + 설정.보관기간 + " / 동의하지 않으실 수 있으나, 그 경우 상담 신청이 어렵습니다.";
+  const 오늘 = new Date();
+  $("sDate").textContent = 오늘.getFullYear() + ". " + (오늘.getMonth() + 1) + ". " + 오늘.getDate() + ". 기준";
+  if (설정.전화번호) document.querySelectorAll("a.tel").forEach(a => { a.href = "tel:" + 설정.전화번호.replace(/\D/g, ""); a.hidden = false; });
+
+  // 종목, 평수 (앞 페이지에서 넘어온 값)
+  const 주소값 = new URLSearchParams(location.search);
+  Object.keys(설정.평당단가).forEach(k => { const o = document.createElement("option"); o.textContent = k; $("kind").append(o); });
+  if (설정.평당단가[주소값.get("k")]) $("kind").value = 주소값.get("k");
+  const 넘어온평수 = parseFloat(주소값.get("p"));
+  $("size").value = 넘어온평수 >= 1 && 넘어온평수 <= 2000 ? 넘어온평수 : 20;
+
+  // 마감 고르기 단추
+  const 이름표 = { "바닥": "바닥 마감", "벽": "벽 마감", "천장": "천장 마감", "철거": "철거 범위" };
+  Object.keys(설정.마감선택).forEach(그룹 => {
+    const d = document.createElement("div"); d.className = "f";
+    const 기본 = Object.keys(설정.마감선택[그룹]).find(k => 설정.마감선택[그룹][k] === 1) || Object.keys(설정.마감선택[그룹])[0];
+    d.innerHTML = '<span class="lab">' + (이름표[그룹] || 그룹) + '</span><div class="chips" role="radiogroup" aria-label="' + (이름표[그룹] || 그룹) + '">'
+      + Object.keys(설정.마감선택[그룹]).map(k => '<label><input type="radio" name="o-' + 그룹 + '" value="' + k + '"' + (k === 기본 ? " checked" : "") + '><span>' + k + '</span></label>').join("") + '</div>';
+    $("opts").append(d);
+  });
+  const 고른것 = 그룹 => (document.querySelector('input[name="o-' + 그룹 + '"]:checked') || {}).value || "";
+
+  // 견적서 계산
+  let 지금 = null;
+  function 그리기() {
+    const 종목 = $("kind").value, 평수 = parseFloat($("size").value);
+    if (!(평수 >= 1 && 평수 <= 2000)) { $("rows").innerHTML = '<tr><td colspan="2">평수를 숫자로 적어 주세요.</td></tr>'; $("total").textContent = "-"; 지금 = null; return; }
+    const [lo, hi] = 평당계산(종목, 평수, "");
+    let 합lo = 0, 합hi = 0, html = "";
+    설정.공정비중.forEach(([이름, 내용, 비중, 그룹]) => {
+      const 선택 = 그룹 ? 고른것(그룹) : "", 배 = 그룹 ? (설정.마감선택[그룹][선택] || 1) : 1;
+      const a = 십(lo * 평수 * 비중 / 100 * 배), b = 십(hi * 평수 * 비중 / 100 * 배);
+      합lo += a; 합hi += b;
+      html += "<tr><td><b>" + 이름 + "</b><small>" + [선택, 내용].filter(Boolean).join(" · ") + "</small></td><td class='amt'>" + a.toLocaleString("ko-KR") + "만 ~ " + b.toLocaleString("ko-KR") + "만 원</td></tr>";
+    });
+    $("rows").innerHTML = html;
+    $("total").textContent = "약 " + 금액글자(합lo) + " ~ " + 금액글자(합hi);
+    $("sWho").textContent = 종목 + " · " + 평수 + "평 (평당 약 " + Math.round(합lo / 평수) + "만 ~ " + Math.round(합hi / 평수) + "만 원)";
+    지금 = { 종목, 평수, 합lo, 합hi };
+  }
+  document.querySelector(".panel").addEventListener("input", 그리기);
+  그리기();
+
+  // 전화번호 자동 줄표
+  $("phone").addEventListener("input", e => {
+    const n = e.target.value.replace(/\D/g, "").slice(0, 11);
+    e.target.value = n.length < 4 ? n : n.length < 8 ? n.slice(0, 3) + "-" + n.slice(3) : n.slice(0, 3) + "-" + n.slice(3, n.length === 10 ? 6 : 7) + "-" + n.slice(n.length === 10 ? 6 : 7);
+  });
+
+  // 상담 신청 (구글 시트로 접수. 고른 마감은 요청사항 칸에 적힘)
+  $("form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const 이름 = $("name").value.trim(), 전화 = $("phone").value.trim(), 지역 = $("area").value.trim();
+    let 오류 = "";
+    if (!지금) 오류 = "위에서 평수를 적어 주세요.";
+    else if (!이름) 오류 = "성함을 적어 주세요.";
+    else if (!/^0\d{8,10}$/.test(전화.replace(/\D/g, ""))) 오류 = "전화번호를 정확히 적어 주세요.";
+    else if (지역.length < 2) 오류 = "지역을 적어 주세요.";
+    else if (!$("agree").checked) 오류 = "개인정보 수집·이용에 동의해 주세요.";
+    $("error").textContent = 오류;
+    if (오류) return;
+
+    const 보낼것 = {
+      종목: 지금.종목, 평수: 지금.평수, 지역, 계약상태: "-", 이름, 전화번호: 전화, 현장상태: 고른것("철거"), 오픈시기: "",
+      요청사항: "[상세 견적서] " + Object.keys(설정.마감선택).map(g => (이름표[g] || g) + ": " + 고른것(g)).join(" / "),
+      예상금액: 금액글자(지금.합lo) + " ~ " + 금액글자(지금.합hi),
+      들어온곳: document.referrer || ""
+    };
+    if (!시험모드 && $("website").value === "") {
+      $("go").disabled = true; $("go").textContent = "보내는 중…";
+      try {
+        const 중단 = new AbortController(), 타이머 = setTimeout(() => 중단.abort(), 20000);
+        await fetch(설정.접수주소, { method: "POST", mode: "no-cors", signal: 중단.signal,
+          headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(보낼것) });
+        clearTimeout(타이머);
+      } catch (err) {
+        $("error").textContent = "전송에 실패했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요." + (설정.전화번호 ? " 계속 안 되면 " + 설정.전화번호 + " 로 전화 주세요." : "");
+        $("go").disabled = false; $("go").textContent = "상담 신청하기";
+        return;
+      }
+    }
+    $("form").hidden = true; $("done").hidden = false;
+    $("doneTitle").textContent = 이름 + " 님, 상담 신청이 접수되었습니다.";
+    $("done").focus();
+  });
+})();
+</script>
+</body>
+</html>
