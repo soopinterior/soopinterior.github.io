@@ -346,6 +346,7 @@ const 설정 = {
   .lb .cnt { font-size: 13px; font-weight: 700; color: var(--gold); letter-spacing: .1em; }
   .lb .foot .btn { padding: 13px 24px; font-size: 15px; }
 
+  html, body { overflow-x: clip; }   /* 움직이는 요소가 화면을 옆으로 밀지 않게 */
   /* 글자가 날아와 제자리에 맞춰지는 움직임 */
   .wd { display: inline-block; white-space: nowrap; }
   .ch { display: inline-block; opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1.25); filter: blur(10px);
