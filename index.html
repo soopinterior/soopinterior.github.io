@@ -311,7 +311,7 @@
   .simple .price { font-size: 34px; font-weight: 800; letter-spacing: -.05em; color: var(--green); margin: 8px 0 6px; line-height: 1.2; }
   .simple .per { font-size: 14px; color: var(--sub); margin-bottom: 20px; }
   .simple .btn { display: flex; justify-content: center; width: 100%; margin-top: 10px; }
-  .simple .again { margin-top: 16px; }
+  .simple .snote { margin: 0 0 6px; font-size: 14px; color: var(--ink); line-height: 1.55; }
 
   /* 글자가 날아와 제자리에 맞춰지는 움직임 */
   .wd { display: inline-block; white-space: nowrap; }
@@ -533,11 +533,11 @@
       <div class="txt">
         <p class="eyebrow">Estimate</p>
         <h2>우리 가게<br>예상 견적</h2>
-        <p class="lead">전화번호 없이 바로 금액을 확인하세요. 상담은 원하실 때만 신청하시면 됩니다.</p>
+        <p class="lead">전화번호 없이 바로 금액을 확인하세요. 상세 견적서는 요청하시면 직접 확인하고 안내해 드립니다.</p>
         <ul class="points">
           <li>공사 경력 20년, 거품 없는 직영 공사</li>
           <li>종목·평수만 넣으면 예상 금액이 바로 나옵니다</li>
-          <li>공정별 상세 견적서까지 확인 가능</li>
+          <li>상세 견적서는 직접 확인한 뒤 따로 안내해 드립니다</li>
           <li>상담 무료, 부담 없이 물어보셔도 됩니다</li>
           <li>포함되는 공사와 별도 비용 안내</li>
           <li>계약 전, 매물을 알아보는 단계에서도 가능</li>
@@ -567,9 +567,9 @@
               <div class="lbl">예상 금액</div>
               <div class="price" id="sPrice"></div>
               <div class="per" id="sPer"></div>
-              <a class="btn" id="toDetail" href="detail.html">공정별 상세 견적서 보기 <span class="ar">→</span></a>
+              <p class="snote">정확한 금액은 내용을 직접 확인한 뒤<br>상세 견적서로 안내해 드립니다.</p>
+              <button class="btn" type="button" data-next="2" style="border:0;font:inherit;font-weight:800;cursor:pointer">상세 견적서 받기 <span class="ar">→</span></button>
               <a class="btn dark tel" href="#" hidden>전화로 편하게 상담</a>
-              <button class="again" type="button" data-next="2">전화번호 남기고 상담 신청하기</button>
             </div>
           </div>
 
@@ -610,14 +610,14 @@
           </div>
 
           <div class="step" data-step="3" hidden>
-            <h3>연락받으실 곳을 알려 주세요</h3>
+            <h3>상세 견적서를 안내받으실 연락처</h3>
             <fieldset>
               <span class="lab">연락처<span class="req">*</span></span>
               <div class="row">
                 <input type="text" id="name" enterkeyhint="next" data-go="phone" placeholder="성함" autocomplete="name" maxlength="20" aria-label="성함">
                 <input type="tel" id="phone" enterkeyhint="done" data-go="" placeholder="010-0000-0000" autocomplete="tel" maxlength="13" aria-label="전화번호">
               </div>
-              <div class="hint">남겨 주신 번호로 연락드려 정확한 견적을 안내해 드립니다.</div>
+              <div class="hint">내용을 직접 확인한 뒤, 남겨 주신 번호로 상세 견적서를 안내해 드립니다.</div>
             </fieldset>
             <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
             <label class="agree">
@@ -626,7 +626,7 @@
             </label>
             <div class="agreebox" id="agreeText"></div>
             <div class="error" id="error" role="alert"></div>
-            <div class="navs"><button class="back" type="button" data-next="2">이전</button><button class="go" type="submit" id="go">상담 신청하기</button></div>
+            <div class="navs"><button class="back" type="button" data-next="2">이전</button><button class="go" type="submit" id="go">상세 견적서 요청하기</button></div>
           </div>
         </form>
 
@@ -981,7 +981,6 @@ const 첫화면 = ["montana", "realpub", "suragan", "sushi"];   // 첫 화면에
     const [lo, hi] = 평당계산(종목, 평수, ""), 십 = v => Math.round(v / 10) * 10;
     $("sPrice").textContent = "약 " + 금액글자(십(lo * 평수)) + "부터";
     $("sPer").textContent = 종목 + " " + 평수 + "평 · 평당 약 " + Math.round(lo) + "만 원부터 · 마감에 따라 약 " + 금액글자(십(hi * 평수)) + " 선까지";
-    $("toDetail").href = "detail.html?k=" + encodeURIComponent(종목) + "&p=" + 평수;
     $("simple").hidden = false;
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();   // 글자판 닫기
     if (이동) $("simple").scrollIntoView({ behavior: 움직임없음 ? "auto" : "smooth", block: "center" });
@@ -1092,10 +1091,10 @@ const 첫화면 = ["montana", "realpub", "suragan", "sushi"];   // 첫 화면에
       } catch (err) {
         $("error").textContent = "전송에 실패했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요."
           + (설정.전화번호 ? " 계속 안 되면 " + 설정.전화번호 + " 로 전화 주세요." : "");
-        $("go").disabled = false; $("go").textContent = "상담 신청하기";
+        $("go").disabled = false; $("go").textContent = "상세 견적서 요청하기";
         return;
       }
-      $("go").disabled = false; $("go").textContent = "상담 신청하기";
+      $("go").disabled = false; $("go").textContent = "상세 견적서 요청하기";
     }
 
     $("rWho").textContent = 지역 + " · " + 종목 + " · " + 평수 + "평";
@@ -1105,7 +1104,7 @@ const 첫화면 = ["montana", "realpub", "suragan", "sushi"];   // 첫 화면에
     $("rOut").textContent = 설정.별도안내;
     $("rDone").textContent = 시험모드
       ? "(시험 모드) 실제로는 여기에 '문의가 접수되었습니다' 안내가 나옵니다."
-      : 이름 + " 님, 문의가 접수되었습니다. 남겨 주신 번호로 곧 연락드려 정확한 견적을 안내해 드리겠습니다.";
+      : 이름 + " 님, 상세 견적서 요청이 접수되었습니다. 내용을 직접 확인한 뒤 남겨 주신 번호로 안내해 드리겠습니다.";
     if (설정.전화번호) {
       $("rCall").hidden = false;
       $("rCall").href = "tel:" + 설정.전화번호.replace(/\D/g, "");
