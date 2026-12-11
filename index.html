@@ -346,6 +346,11 @@ const 설정 = {
   .lb .cnt { font-size: 13px; font-weight: 700; color: var(--gold); letter-spacing: .1em; }
   .lb .foot .btn { padding: 13px 24px; font-size: 15px; }
 
+  /* 글자가 날아와 제자리에 맞춰지는 움직임 */
+  .wd { display: inline-block; white-space: nowrap; }
+  .ch { display: inline-block; opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1.25); filter: blur(10px);
+    transition: opacity 1s ease var(--d), transform 1.4s cubic-bezier(.16,1,.3,1) var(--d), filter 1.1s ease var(--d); will-change: transform, opacity; }
+  .tx.go .ch { opacity: 1; transform: none; filter: none; }
   .rv { opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
   .rv.in { opacity: 1; transform: none; }
   .rv.d1 { transition-delay: .12s; } .rv.d2 { transition-delay: .24s; }
@@ -874,6 +879,42 @@ const 첫화면 = ["montana", "realpub", "suragan", "sushi"];   // 첫 화면에
     });
     filter.append(b);
   });
+
+  // 제목 글자를 하나씩 나눠, 흩어진 곳에서 천천히 날아와 제자리에 맞춰지게 함
+  const 글자간격 = 0.045;   // 글자 사이 시간차(초). 크게 하면 더 천천히 맞춰집니다.
+  if (!움직임없음 && "IntersectionObserver" in window) {
+    const 방향 = [[-46, 0], [0, 38], [40, -14], [0, -40], [-30, 26], [34, 22], [-18, -34], [48, 0]];
+    document.querySelectorAll(".hero h1, h2, .about .big, .hook p.h, .feat h3, .stats b").forEach(el => {
+      el.setAttribute("aria-label", el.textContent.replace(/\s+/g, " ").trim());
+      let n = 0;
+      const 나누기 = node => {
+        [...node.childNodes].forEach(c => {
+          if (c.nodeType === 3) {
+            const f = document.createDocumentFragment();
+            c.textContent.split(/(\s+)/).forEach(w => {
+              if (!w) return;
+              if (/^\s+$/.test(w)) { f.append(" "); return; }
+              const wd = document.createElement("span"); wd.className = "wd"; wd.setAttribute("aria-hidden", "true");
+              [...w].forEach(ch => {
+                const sp = document.createElement("span"), d = 방향[(n * 3 + 1) % 방향.length];
+                sp.className = "ch"; sp.textContent = ch;
+                sp.style.setProperty("--x", d[0] + "px"); sp.style.setProperty("--y", d[1] + "px");
+                sp.style.setProperty("--r", ((n % 5) - 2) * 5 + "deg"); sp.style.setProperty("--d", (n * 글자간격).toFixed(3) + "s");
+                wd.append(sp); n++;
+              });
+              f.append(wd);
+            });
+            c.replaceWith(f);
+          } else if (c.nodeType === 1 && c.tagName !== "BR") 나누기(c);
+        });
+      };
+      나누기(el); el.classList.add("tx");
+    });
+    const 글자보임 = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("go"); 글자보임.unobserve(e.target); }
+    }), { rootMargin: "0px 0px -10% 0px" });
+    document.querySelectorAll(".tx").forEach(el => 글자보임.observe(el));
+  }
 
   // 스르륵 나타나기
   if ("IntersectionObserver" in window) {
