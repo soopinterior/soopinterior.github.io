@@ -1051,24 +1051,6 @@ const 첫화면 = ["montana", "realpub", "suragan", "sushi"];   // 첫 화면에
     return { 평당: [Math.round(lo), Math.round(hi)], 총액: [반올림(lo * 평수), 반올림(hi * 평수)] };
   }
 
-  // 종목을 고르면 평당 얼마부터인지 바로 안내
-  (function () {
-    const 단추 = document.getElementById("simpleGo");
-    if (!단추) return;
-    const 안내 = document.createElement("p");
-    안내.id = "unitGuide"; 안내.hidden = true;
-    안내.style.cssText = "margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--gold);background:rgba(200,165,106,.12);font-size:14px;line-height:1.6";
-    const 줄 = 단추.closest(".navs") || 단추;
-    줄.parentNode.insertBefore(안내, 줄);
-    document.addEventListener("change", e => {
-      if (!e.target.matches || !e.target.matches("input[name=kind]")) return;
-      const 낮은값 = 설정.평당단가[e.target.value][0];
-      안내.innerHTML = "<b>" + e.target.value + "</b> 평당 단가<br>" + 설정.소형기준평수 + "평 이하 <b>" + Math.round(낮은값 * 설정.소형할증) + "만 원부터</b> · "
-        + 설정.소형기준평수 + "평 초과 <b>" + 낮은값 + "만 원부터</b>";
-      안내.hidden = false;
-    });
-  })();
-
   $("form").addEventListener("submit", async e => {
     e.preventDefault();
     const 종목 = (document.querySelector("input[name=kind]:checked") || {}).value;
