@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>상가 인테리어 예상 견적 | 숲인테리어</title>
-<meta name="description" content="종목과 평수만 넣으면 상가 인테리어 예상 공사비를 바로 확인할 수 있습니다.">
+<title>상가 인테리어 예상 견적 1분 확인 | 숲인테리어</title>
+<meta name="description" content="카페·음식점·스터디카페·사무실 상가 인테리어. 종목과 평수만 넣으면 예상 공사비를 바로 확인할 수 있습니다.">
+<meta property="og:title" content="상가 인테리어, 얼마 들지 1분 만에 확인하세요">
+<meta property="og:description" content="종목과 평수만 넣으면 예상 공사비가 바로 나옵니다. 숲인테리어">
+<meta property="og:image" content="https://soopinterior.github.io/img/hero.jpg">
+<meta property="og:type" content="website">
 <script>
 /* ============================================================
    ★ 사장님이 고치는 곳 ★  (이 아래 숫자·글자만 바꾸면 됩니다)
@@ -49,6 +53,7 @@ const 설정 = {
 /* ============================ 여기까지 ============================ */
 </script>
 <style>
+
   :root {
     --green: #1f4d3a; --green-d: #173a2c; --green-l: #e8f0eb;
     --ink: #1c2420; --sub: #5d6964; --line: #d9e0dc; --bg: #f6f7f4; --err: #b3261e;
@@ -111,17 +116,158 @@ const 설정 = {
   .again { background: none; border: 0; color: var(--sub); font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; margin-top: 18px; }
   footer { text-align: center; color: var(--sub); font-size: 13px; padding: 0 16px 40px; }
   [hidden] { display: none !important; }
+
+  /* ---------- 랜딩페이지 ---------- */
+  html { scroll-behavior: smooth; }
+  body { padding-bottom: 72px; }
+  main { max-width: none; margin: 0; padding: 0; }
+  img { display: block; max-width: 100%; height: auto; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .top { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .top .name { font-weight: 800; font-size: 18px; color: var(--green); letter-spacing: -.01em; }
+  .top a.btn { padding: 9px 16px; font-size: 15px; }
+  a.btn { display: inline-block; background: var(--green); color: #fff; font-weight: 700; text-decoration: none;
+    border-radius: 10px; padding: 15px 26px; font-size: 17px; }
+  a.btn:hover { background: var(--green-d); }
+  a.btn.line { background: transparent; border: 1.5px solid #fff; }
+  .hero { position: relative; color: #fff; background: #14251d; }
+  .hero img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; opacity: .42; }
+  .hero .wrap { position: relative; padding-top: 76px; padding-bottom: 84px; }
+  .hero h1 { margin: 0 0 16px; font-size: 34px; line-height: 1.3; letter-spacing: -.02em; }
+  .hero p { margin: 0 0 30px; font-size: 17px; max-width: 30em; opacity: .95; }
+  .hero .acts { display: flex; flex-wrap: wrap; gap: 10px; }
+  section.blk { padding: 64px 0; }
+  section.blk.alt { background: #fff; }
+  .blk h2 { margin: 0 0 10px; font-size: 26px; line-height: 1.35; letter-spacing: -.02em; }
+  .blk .lead { margin: 0 0 32px; color: var(--sub); max-width: 34em; }
+  .ba { display: grid; gap: 28px; }
+  .ba .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; border-radius: 14px; overflow: hidden; }
+  .ba figure { margin: 0; position: relative; }
+  .ba figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .tag { position: absolute; left: 10px; top: 10px; background: rgba(0,0,0,.62); color: #fff; font-size: 13px;
+    font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+  .tag.after { background: var(--green); }
+  .ba .cap { margin: 10px 2px 0; font-weight: 700; }
+  .ba .cap span { display: block; font-weight: 400; color: var(--sub); font-size: 14px; }
+  .works { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .works figure { margin: 0; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+  .works img { width: 100%; aspect-ratio: 3535 / 2500; object-fit: cover; }
+  .works figcaption { padding: 14px 16px 16px; font-weight: 700; }
+  .works figcaption span { display: block; font-weight: 400; color: var(--sub); font-size: 14px; margin-top: 2px; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: s; }
+  .steps li { counter-increment: s; background: var(--bg); border-radius: 14px; padding: 18px 18px 18px 64px; position: relative; }
+  .steps li::before { content: counter(s); position: absolute; left: 18px; top: 18px; width: 32px; height: 32px; border-radius: 50%;
+    background: var(--green); color: #fff; font-weight: 800; display: grid; place-items: center; }
+  .steps b { display: block; margin-bottom: 2px; }
+  .steps span { color: var(--sub); font-size: 15px; }
+  .scope { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; padding: 0; list-style: none; }
+  .scope li { background: var(--green-l); color: var(--green); font-weight: 700; font-size: 15px; padding: 8px 14px; border-radius: 999px; }
+  #estimate { background: var(--green); padding: 64px 0; }
+  #estimate h2, #estimate .lead { color: #fff; text-align: center; margin-left: auto; margin-right: auto; }
+  #estimate .lead { opacity: .9; }
+  #estimate .box { max-width: 560px; margin: 0 auto; }
+  #estimate .test { margin-bottom: 16px; }
+  .faq details { background: #fff; border-radius: 12px; padding: 16px 18px; margin-bottom: 10px; }
+  .faq summary { font-weight: 700; cursor: pointer; }
+  .faq p { margin: 10px 0 0; color: var(--sub); }
+  footer { text-align: left; background: #14251d; color: #c5d1cb; padding: 36px 0 40px; font-size: 14px; }
+  footer b { color: #fff; font-size: 17px; display: block; margin-bottom: 8px; }
+  footer a { color: #fff; }
+  .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; gap: 8px; padding: 10px 12px;
+    background: #fff; border-top: 1px solid var(--line); }
+  .dock a { flex: 1; text-align: center; padding: 14px 8px; font-size: 16px; }
+  .dock a.call { flex: 0 0 34%; background: #fff; color: var(--green); border: 1.5px solid var(--green); }
+  @media (min-width: 760px) {
+    body { padding-bottom: 0; }
+    .dock { display: none; }
+    .hero .wrap { padding-top: 120px; padding-bottom: 130px; }
+    .hero h1 { font-size: 48px; }
+    .hero p { font-size: 19px; }
+    .blk h2 { font-size: 32px; }
+    .ba { grid-template-columns: 1fr 1fr; }
+    .works { grid-template-columns: repeat(3, 1fr); }
+    .steps { grid-template-columns: repeat(4, 1fr); }
+    .steps li { padding: 64px 18px 20px; }
+  }
 </style>
 </head>
 <body>
-<header>
-  <div class="brand" id="brand"></div>
-  <h1>상가 인테리어<br>예상 견적 바로 확인</h1>
-  <p>종목과 평수만 넣으면 1분 안에 금액이 나옵니다</p>
-</header>
+<div class="top">
+  <div class="wrap">
+    <span class="name" id="brand"></span>
+    <a class="btn" href="#estimate">예상 견적 보기</a>
+  </div>
+</div>
 
 <main>
-  <div class="test" id="testNote" hidden>시험 모드입니다. 지금은 문의가 저장되지 않습니다.</div>
+  <section class="hero">
+    <img src="img/hero.jpg" alt="" width="1600" height="1037">
+    <div class="wrap">
+      <h1>상가 인테리어,<br>얼마 들지 1분 만에 확인하세요</h1>
+      <p>종목과 평수만 넣으면 예상 공사비가 바로 나옵니다. 카페·음식점·스터디카페·사무실 등 상업공간을 시공합니다.</p>
+      <div class="acts">
+        <a class="btn" href="#estimate">예상 견적 보기</a>
+        <a class="btn line tel" href="#" hidden></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk">
+    <div class="wrap">
+      <h2>시공 사례</h2>
+      <p class="lead">직접 시공한 현장입니다. 사진을 누르면 크게 볼 수 있습니다.</p>
+      <div class="works">
+        <figure><a href="img/p-sushi.jpg" target="_blank" rel="noopener"><img src="img/p-sushi.jpg" alt="스시이안앤 인테리어 시공 사례" loading="lazy" width="1600" height="1132"></a>
+          <figcaption>스시이안앤<span>일식 매장</span></figcaption></figure>
+        <figure><a href="img/p-balida.jpg" target="_blank" rel="noopener"><img src="img/p-balida.jpg" alt="발리다포차 인테리어 시공 사례" loading="lazy" width="1600" height="1132"></a>
+          <figcaption>발리다포차<span>포차·주점</span></figcaption></figure>
+        <figure><a href="img/p-paldo.jpg" target="_blank" rel="noopener"><img src="img/p-paldo.jpg" alt="팔도미역 인테리어 시공 사례" loading="lazy" width="1600" height="1132"></a>
+          <figcaption>팔도미역<span>한식 매장</span></figcaption></figure>
+        <figure><a href="img/p-sundori.jpg" target="_blank" rel="noopener"><img src="img/p-sundori.jpg" alt="청담동순도리 인테리어 시공 사례" loading="lazy" width="1600" height="1132"></a>
+          <figcaption>청담동순도리<span>한식 매장</span></figcaption></figure>
+        <figure><a href="img/p-sausage.jpg" target="_blank" rel="noopener"><img src="img/p-sausage.jpg" alt="쏘시지요 세류 인테리어 시공 사례" loading="lazy" width="1600" height="1132"></a>
+          <figcaption>쏘시지요 세류<span>펍</span></figcaption></figure>
+        <figure><a href="img/p-suragan.jpg" target="_blank" rel="noopener"><img src="img/p-suragan.jpg" alt="수라간고등어 증미 인테리어 시공 사례" loading="lazy" width="1600" height="1132"></a>
+          <figcaption>수라간고등어 증미<span>한식 매장</span></figcaption></figure>
+        <figure><a href="img/p-belle.jpg" target="_blank" rel="noopener"><img src="img/p-belle.jpg" alt="벨레브 에스테틱 인테리어 시공 사례" loading="lazy" width="1600" height="1132"></a>
+          <figcaption>벨레브 에스테틱<span>에스테틱</span></figcaption></figure>
+        <figure><a href="img/p-sushi2.jpg" target="_blank" rel="noopener"><img src="img/p-sushi2.jpg" alt="스시이안앤 루원시티 인테리어 시공 사례" loading="lazy" width="1600" height="1132"></a>
+          <figcaption>스시이안앤 루원시티<span>일식 매장</span></figcaption></figure>
+        <figure><a href="img/p-realpub.jpg" target="_blank" rel="noopener"><img src="img/p-realpub.jpg" alt="리얼펍 안성 인테리어 시공 사례" loading="lazy" width="1600" height="1132"></a>
+          <figcaption>리얼펍 안성<span>펍</span></figcaption></figure>
+        <figure><a href="img/p-montana.jpg" target="_blank" rel="noopener"><img src="img/p-montana.jpg" alt="카페몬타나 일산 인테리어 시공 사례" loading="lazy" width="1600" height="1132"></a>
+          <figcaption>카페몬타나 일산<span>카페</span></figcaption></figure>
+        <figure><a href="img/p-bbq.jpg" target="_blank" rel="noopener"><img src="img/p-bbq.jpg" alt="BBQ 광교 인테리어 시공 사례" loading="lazy" width="1600" height="1132"></a>
+          <figcaption>BBQ 광교<span>치킨 매장</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk alt">
+    <div class="wrap">
+      <h2>꼭 필요한 공사만, 합리적인 견적으로</h2>
+      <p class="lead">현장 상태와 원하시는 디자인, 예산을 확인한 뒤 불필요한 공사는 줄이고 꼭 필요한 공정 위주로 견적을 안내합니다. 철거부터 마감까지 한 번에 맡기실 수 있습니다.</p>
+      <ul class="scope">
+        <li>철거</li><li>목공</li><li>전기</li><li>설비</li><li>도장</li><li>타일</li><li>바닥</li><li>조명</li>
+      </ul>
+      <h2 style="margin-top:36px">진행 순서</h2>
+      <p class="lead">예상 금액부터 보고 결정하셔도 됩니다.</p>
+      <ol class="steps">
+        <li><b>예상 금액 확인</b><span>종목과 평수를 넣으면 바로 나옵니다.</span></li>
+        <li><b>전화 상담</b><span>남겨 주신 번호로 연락드려 내용을 확인합니다.</span></li>
+        <li><b>현장 확인·정식 견적</b><span>실측 후 항목별 견적서를 드립니다.</span></li>
+        <li><b>시공</b><span>일정에 맞춰 공사를 진행합니다.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="estimate">
+    <div class="wrap">
+      <h2>우리 가게 예상 견적</h2>
+      <p class="lead">1분이면 됩니다. 금액은 입력 후 바로 보여 드립니다.</p>
+      <div class="box">
+<div class="test" id="testNote" hidden>시험 모드입니다. 지금은 문의가 저장되지 않습니다.</div>
 
   <form class="card" id="form" novalidate>
     <fieldset>
@@ -202,9 +348,38 @@ const 설정 = {
     <a class="call" id="rCall" hidden></a>
     <button class="again" type="button" id="again">다시 계산하기</button>
   </section>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="blk faq">
+    <div class="wrap">
+      <h2>자주 묻는 질문</h2>
+      <p class="lead"></p>
+      <details><summary>예상 금액과 실제 견적은 얼마나 다른가요?</summary>
+        <p>예상 금액은 종목과 평수로 계산한 범위입니다. 현장 실측, 마감 자재, 설비 상태에 따라 실제 견적은 달라질 수 있어, 현장 확인 후 항목별 견적서로 다시 안내드립니다.</p></details>
+      <details><summary>예상 금액에 포함되지 않는 것은 무엇인가요?</summary>
+        <p id="faqOut"></p></details>
+      <details><summary>아직 계약 전인데 견적을 받아 봐도 되나요?</summary>
+        <p>네. 매물을 알아보는 단계에서도 평수만 알면 예상 금액을 확인하실 수 있습니다. 계약 전에 공사비를 알아 두면 예산을 잡기 좋습니다.</p></details>
+    </div>
+  </section>
 </main>
 
-<footer id="foot"></footer>
+<footer>
+  <div class="wrap">
+    <b id="foot"></b>
+    <div>상업공간 인테리어 · 상가 · 음식점 · 카페 · 사무실</div>
+    <div class="telrow" hidden>상담 전화 <a class="tel" href="#"></a></div>
+    <div>시공 사례 블로그 <a href="https://blog.naver.com/de-for" target="_blank" rel="noopener">blog.naver.com/de-for</a></div>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="btn call tel" href="#" hidden>전화 상담</a>
+  <a class="btn" href="#estimate">예상 견적 보기</a>
+</div>
 
 <script>
 (function () {
@@ -212,7 +387,16 @@ const 설정 = {
   const 시험모드 = !설정.접수주소;
 
   $("brand").textContent = 설정.상호;
-  $("foot").textContent = "© " + 설정.상호;
+  $("foot").textContent = 설정.상호;
+  $("faqOut").textContent = 설정.별도안내 + " 등은 별도입니다. 필요한 항목은 정식 견적서에 따로 적어 드립니다.";
+  if (설정.전화번호) {
+    document.querySelectorAll("a.tel").forEach(a => {
+      a.href = "tel:" + 설정.전화번호.replace(/\D/g, "");
+      if (!a.textContent.trim()) a.textContent = a.closest(".telrow") ? 설정.전화번호 : "전화 상담 " + 설정.전화번호;
+      a.hidden = false;
+    });
+    document.querySelectorAll(".telrow").forEach(d => d.hidden = false);
+  }
   $("testNote").hidden = !시험모드;
   $("agreeText").textContent = "수집 항목: 성함, 전화번호, 점포 정보(종목·평수·지역 등) / 이용 목적: 인테리어 견적 상담 / 보관 기간: "
     + 설정.보관기간 + " / 동의하지 않으실 수 있으나, 그 경우 예상 금액 확인과 상담이 어렵습니다.";
@@ -317,11 +501,11 @@ const 설정 = {
       $("rCall").textContent = "바로 전화 상담 " + 설정.전화번호;
     }
     $("form").hidden = true; $("result").hidden = false;
-    $("result").focus(); window.scrollTo({ top: 0, behavior: "smooth" });
+    $("result").focus(); $("estimate").scrollIntoView({ behavior: "smooth" });
   });
 
   $("again").addEventListener("click", () => {
-    $("result").hidden = true; $("form").hidden = false; window.scrollTo({ top: 0 });
+    $("result").hidden = true; $("form").hidden = false; $("estimate").scrollIntoView();
   });
 })();
 </script>
