@@ -313,20 +313,6 @@
   .simple .btn { display: flex; justify-content: center; width: 100%; margin-top: 10px; }
   .simple .again { margin-top: 16px; }
 
-  /* 종목별 단가표 */
-  .ptable { background: #fff; color: var(--ink); padding: 28px 20px; margin-bottom: 48px; }
-  .ptable h3 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -.045em; }
-  .ptable .pt-sub { margin: 8px 0 18px; color: var(--sub); font-size: 14px; }
-  .ptable table { width: 100%; border-collapse: collapse; font-size: 15px; }
-  .ptable th { text-align: right; font-size: 13px; font-weight: 600; color: var(--sub); padding: 10px 6px; border-bottom: 2px solid var(--ink); }
-  .ptable th:first-child, .ptable td:first-child { text-align: left; font-weight: 700; }
-  .ptable td { text-align: right; padding: 13px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
-  .ptable td b { font-size: 17px; font-weight: 800; color: var(--green); }
-  .ptable td small { color: var(--sub); font-size: 12px; margin-left: 2px; }
-  .ptable .pt-act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-  .ptable .pt-act .btn { flex: 1 1 200px; justify-content: center; }
-  @media (min-width: 960px) { .ptable { padding: 44px 48px; margin-bottom: 72px; } .ptable h3 { font-size: 34px; } .ptable table { font-size: 17px; } .ptable td b { font-size: 20px; } .ptable .pt-act .btn { flex: 0 0 auto; } }
-
   /* 글자가 날아와 제자리에 맞춰지는 움직임 */
   .wd { display: inline-block; white-space: nowrap; }
   .ch { display: inline-block; opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1.25); filter: blur(10px);
@@ -543,21 +529,6 @@
   </section>
 
   <section id="estimate">
-    <div class="wrap">
-      <div class="ptable">
-        <p class="eyebrow">Price</p>
-        <h3>종목별 평당 공사비</h3>
-        <p class="pt-sub">부가세 별도 · 현장과 마감에 따라 달라집니다. 상담은 무료입니다.</p>
-        <table>
-          <thead><tr><th>종목</th><th id="ptS"></th><th id="ptL"></th></tr></thead>
-          <tbody id="ptBody"></tbody>
-        </table>
-        <div class="pt-act">
-          <a class="btn" href="#form">우리 가게 금액 계산하기 <span class="ar">→</span></a>
-          <a class="btn dark tel" href="#" hidden>전화로 편하게 상담</a>
-        </div>
-      </div>
-    </div>
     <div class="wrap cols">
       <div class="txt">
         <p class="eyebrow">Estimate</p>
@@ -1079,15 +1050,6 @@ const 첫화면 = ["montana", "realpub", "suragan", "sushi"];   // 첫 화면에
     const 반올림 = v => Math.round(v / 10) * 10;   // 10만원 단위
     return { 평당: [Math.round(lo), Math.round(hi)], 총액: [반올림(lo * 평수), 반올림(hi * 평수)] };
   }
-
-  // 종목별 단가표 채우기
-  $("ptS").textContent = 설정.소형기준평수 + "평 이하";
-  $("ptL").textContent = 설정.소형기준평수 + "평 초과";
-  Object.keys(설정.평당단가).forEach(k => {
-    const 낮은값 = 설정.평당단가[k][0], tr = document.createElement("tr");
-    tr.innerHTML = "<td>" + k + "</td><td><b>" + Math.round(낮은값 * 설정.소형할증) + "</b>만<small>부터</small></td><td><b>" + 낮은값 + "</b>만<small>부터</small></td>";
-    $("ptBody").append(tr);
-  });
 
   // 종목을 고르면 평당 얼마부터인지 바로 안내
   (function () {
