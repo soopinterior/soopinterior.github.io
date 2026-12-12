@@ -549,7 +549,7 @@
         <div class="test" id="testNote" hidden>시험 모드입니다. 지금은 문의가 저장되지 않습니다.</div>
 
         <form class="card" id="form" novalidate>
-          <div class="prog"><b id="pNow">01</b><div class="ln" id="pLine"></div><span>03</span></div>
+          <div class="prog"><b id="pNow">01</b><div class="ln" id="pLine"></div><span>02</span></div>
 
           <div class="step" data-step="1">
             <h3>어떤 가게를 준비하고 계신가요?</h3>
@@ -575,49 +575,34 @@
           </div>
 
           <div class="step" data-step="2" hidden>
-            <h3>가게 위치와 계약 상태를 알려 주세요</h3>
+            <h3>상세 견적서 요청</h3>
+            <fieldset>
+              <label class="lab" for="name">이름<span class="req">*</span></label>
+              <input type="text" id="name" enterkeyhint="next" data-go="area" placeholder="성함" autocomplete="name" maxlength="20">
+            </fieldset>
             <fieldset>
               <label class="lab" for="area">지역<span class="req">*</span></label>
               <input type="text" id="area" enterkeyhint="done" data-go="" placeholder="예: 인천 부평구 부평동" autocomplete="address-level2">
             </fieldset>
             <fieldset>
-              <legend>임대차 계약은 하셨나요?<span class="req">*</span></legend>
+              <label class="lab" for="kind2">종류<span class="req">*</span></label>
+              <select id="kind2"></select>
+            </fieldset>
+            <fieldset>
+              <legend>계약 여부<span class="req">*</span></legend>
               <div class="chips">
                 <label><input type="radio" name="contract" value="계약 완료"><span>계약 완료</span></label>
                 <label><input type="radio" name="contract" value="계약 예정"><span>계약 예정</span></label>
                 <label><input type="radio" name="contract" value="매물 알아보는 중"><span>매물 알아보는 중</span></label>
               </div>
             </fieldset>
-            <details class="more">
-              <summary>더 알려 주시면 견적이 정확해져요 (선택)</summary>
-              <fieldset>
-                <label class="lab" for="state">현장 상태</label>
-                <select id="state"><option value="">선택 안 함</option></select>
-              </fieldset>
-              <fieldset>
-                <label class="lab" for="open">희망 오픈 시기</label>
-                <select id="open">
-                  <option value="">선택 안 함</option>
-                  <option>1개월 안</option><option>2~3개월 안</option><option>3개월 이후</option><option>아직 미정</option>
-                </select>
-              </fieldset>
-              <fieldset style="margin-bottom:0">
-                <label class="lab" for="memo">요청 사항</label>
-                <textarea id="memo" rows="3" maxlength="500" placeholder="원하는 분위기, 예산, 궁금한 점 등"></textarea>
-              </fieldset>
-            </details>
-            <div class="error" role="alert"></div>
-            <div class="navs"><button class="back" type="button" data-next="1">이전</button><button class="go" type="button" data-next="3">다음</button></div>
-          </div>
-
-          <div class="step" data-step="3" hidden>
-            <h3>상세 견적서를 안내받으실 연락처</h3>
             <fieldset>
-              <span class="lab">연락처<span class="req">*</span></span>
-              <div class="row">
-                <input type="text" id="name" enterkeyhint="next" data-go="phone" placeholder="성함" autocomplete="name" maxlength="20" aria-label="성함">
-                <input type="tel" id="phone" enterkeyhint="done" data-go="" placeholder="010-0000-0000" autocomplete="tel" maxlength="13" aria-label="전화번호">
-              </div>
+              <label class="lab" for="size2">평수<span class="req">*</span></label>
+              <div class="unit"><input type="number" id="size2" inputmode="decimal" enterkeyhint="next" data-go="phone" min="1" max="2000" step="0.1" placeholder="예: 20"><i>평</i></div>
+            </fieldset>
+            <fieldset>
+              <label class="lab" for="phone">전화번호<span class="req">*</span></label>
+              <input type="tel" id="phone" enterkeyhint="done" data-go="" placeholder="010-0000-0000" autocomplete="tel" maxlength="13">
               <div class="hint">내용을 직접 확인한 뒤, 남겨 주신 번호로 상세 견적서를 안내해 드립니다.</div>
             </fieldset>
             <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -627,7 +612,7 @@
             </label>
             <div class="agreebox" id="agreeText"></div>
             <div class="error" id="error" role="alert"></div>
-            <div class="navs"><button class="back" type="button" data-next="2">이전</button><button class="go" type="submit" id="go">상세 견적서 요청하기</button></div>
+            <div class="navs"><button class="back" type="button" data-next="1">이전</button><button class="go" type="submit" id="go">상세 견적서 요청하기</button></div>
           </div>
         </form>
 
@@ -936,8 +921,13 @@ const 첫화면 = ["montana", "realpub", "suragan", "sushi"];   // 첫 화면에
   function 단계로(n, 초점) {
     단계 = n;
     단계들.forEach(s => s.hidden = +s.dataset.step !== n);
-    $("pNow").textContent = 둘(n); $("pLine").style.setProperty("--p", (n / 3 * 100) + "%");
+    $("pNow").textContent = 둘(n); $("pLine").style.setProperty("--p", (n / 2 * 100) + "%");
     form.querySelectorAll(".error").forEach(e => e.textContent = "");
+    if (n === 2) {   // 앞에서 고른 종류·평수를 그대로 옮겨 적기
+      const k = form.querySelector("input[name=kind]:checked");
+      if (k) $("kind2").value = k.value;
+      $("size2").value = $("size").value;
+    }
     if (초점) {
       const 손가락 = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768;
       if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
@@ -969,7 +959,7 @@ const 첫화면 = ["montana", "realpub", "suragan", "sushi"];   // 첫 화면에
     const 목표 = +b.dataset.next; 목표 < 단계 ? 단계로(목표, true) : 다음으로(목표);
   }));
   form.addEventListener("keydown", e => {
-    if (e.key === "Enter" && 단계 < 3 && e.target.tagName !== "TEXTAREA" && e.target.tagName !== "BUTTON") { e.preventDefault(); 단계 === 1 ? 간단결과(true) : 다음으로(단계 + 1); }
+    if (e.key === "Enter" && 단계 === 1 && e.target.tagName !== "BUTTON") { e.preventDefault(); 간단결과(true); }
   });
   $("again").addEventListener("click", () => 단계로(1));
 
@@ -989,6 +979,11 @@ const 첫화면 = ["montana", "realpub", "suragan", "sushi"];   // 첫 화면에
   }
   $("simpleGo").addEventListener("click", () => 간단결과(true));
   $("size").addEventListener("input", () => $("simple").hidden = true);
+  $("kind2").addEventListener("change", () => {
+    const r = [...form.querySelectorAll("input[name=kind]")].find(x => x.value === $("kind2").value);
+    if (r) r.checked = true; $("simple").hidden = true;
+  });
+  $("size2").addEventListener("input", () => { $("size").value = $("size2").value; $("simple").hidden = true; });
   form.addEventListener("change", e => { if (e.target.name === "kind") $("simple").hidden = true; });
 
   // 첫 화면의 빠른 견적 → 아래 입력 칸으로 이어 주기
@@ -1029,8 +1024,8 @@ const 첫화면 = ["montana", "realpub", "suragan", "sushi"];   // 첫 화면에
     i.type = "radio"; i.name = "kind"; i.value = k; s.textContent = k;
     l.append(i, s); $("kinds").append(l);
   });
-  Object.keys(설정.현장상태추가).forEach(k => {
-    const o = document.createElement("option"); o.textContent = k; $("state").append(o);
+  Object.keys(설정.평당단가).forEach(k => {
+    const o = document.createElement("option"); o.textContent = k; $("kind2").append(o);
   });
 
   // 전화번호 자동 줄표
@@ -1060,21 +1055,21 @@ const 첫화면 = ["montana", "realpub", "suragan", "sushi"];   // 첫 화면에
     const 숫자 = 전화.replace(/\D/g, "");
 
     let 오류 = "";
-    if (!종목) 오류 = "종목을 골라 주세요.";
-    else if (!(평수 >= 1 && 평수 <= 2000)) 오류 = "평수를 숫자로 적어 주세요.";
+    if (!이름) 오류 = "이름을 적어 주세요.";
     else if (지역.length < 2) 오류 = "지역을 적어 주세요.";
-    else if (!계약) 오류 = "임대차 계약 상태를 골라 주세요.";
-    else if (!이름) 오류 = "성함을 적어 주세요.";
+    else if (!종목) 오류 = "종류를 골라 주세요.";
+    else if (!계약) 오류 = "계약 여부를 골라 주세요.";
+    else if (!(평수 >= 1 && 평수 <= 2000)) 오류 = "평수를 숫자로 적어 주세요.";
     else if (!/^0\d{8,10}$/.test(숫자)) 오류 = "전화번호를 정확히 적어 주세요.";
     else if (!$("agree").checked) 오류 = "개인정보 수집·이용에 동의해 주세요.";
     $("error").textContent = 오류;
     if (오류) return;
 
-    const 상태 = $("state").value;
+    const 상태 = "";
     const 결과 = 계산(종목, 평수, 상태);
     const 보낼것 = {
       종목, 평수, 지역, 계약상태: 계약, 이름, 전화번호: 전화,
-      현장상태: 상태, 오픈시기: $("open").value, 요청사항: $("memo").value.trim(),
+      현장상태: "", 오픈시기: "", 요청사항: "",
       예상금액: 금액글자(결과.총액[0]) + " ~ " + 금액글자(결과.총액[1]),
       들어온곳: document.referrer || ""
     };
